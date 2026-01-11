@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div
+  id="success-toast"
+  class="success-toast"
+  role="status"
+  aria-live="assertive"
+  aria-hidden="true"
+>
+  <div class="toast-content">
+    <span class="toast-icon" aria-hidden="true"></span>
+
+    <div class="toast-text">
+      <strong>Message Sent!</strong>
+      <p>Thanks for completing the form. We'll be in touch soon!</p>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="contact-card">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm" novalidate>
+
+      <div class="row">
+        <div class="field">
+          <label>First Name <span>*</span></label>
+          <input type="text" id="fname" aria-required="true"
+    aria-describedby="fname-error">
+          <p class="error-text" id="fname-error"></p>
+        </div>
+
+        <div class="field">
+          <label>Last Name <span>*</span></label>
+          <input type="text" id="lname" aria-required="true"
+    aria-describedby="lname-error">
+          <p class="error-text" id="lname-error"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Email Address <span>*</span></label>
+        <input type="email" id="email" aria-required="true"
+  aria-describedby="email-error">
+        <p id="email-error" class="error-text"></p>
+      </div>
+
+      <div class="field">
+        <label id="query-label">Query Type <span>*</span></label>
+
+        <div
+          class="radio-group"
+          role="radiogroup"
+          aria-labelledby="query-label"
+          aria-describedby="query-error"
+        >
+          <label class="radio-box">
+            <input type="radio" name="query" value="general">
+            <span>General Enquiry</span>
+          </label>
+
+          <label class="radio-box">
+            <input type="radio" name="query" value="support">
+            <span>Support Request</span>
+          </label>
+        </div>
+
+          <p class="error-text" id="query-error" aria-live="polite"></p>
+        </div>
+
+          <div class="field">
+            <label>Message <span>*</span></label>
+            <textarea id="message"></textarea>
+            <p class="error-text"></p>
+          </div>
+
+          <!-- Consent -->
+          <div class="checkbox">
+            <label class="checkbox-label">
+              <input type="checkbox" id="consent">
+              <span class="checkbox-icon"></span>
+              <span class="checkbox-text">
+                I consent to being contacted by the team <span class="required">*</span>
+              </span>
+            </label>
+            <p class="error-text" id="consent-error"></p>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="submit">Submit</button>
+          <script src="script.js"></script>
+        </form>
+    </div>
+</div>
+</body>
+</html>

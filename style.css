@@ -1,0 +1,276 @@
+@font-face {
+    font-family: "Karla";
+    src: url("https://fonts.google.com/specimen/Karla");
+}
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.success-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+
+  background: #2f3f3f;
+  color: #ffffff;
+
+  padding: 16px 24px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 9999;
+}
+
+.success-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.toast-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.toast-icon {
+  width: 24px;
+  height: 24px;
+  background-image: url("assets/images/icon-success-check.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  flex-shrink: 0;
+}
+
+.toast-text strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.toast-text p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+body {
+    margin: 0;
+    background: #e9f6ef;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-card {
+    background: #ffffff;
+    width: 600px;
+    padding: 28px;
+    border-radius: 10px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.contact-card h2 {
+    margin-bottom: 20px;
+    color: #2f3e3b;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #3c4a47;
+}
+
+label span {
+    color: #0b7d64;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #bfcfc9;
+    outline: none;
+    resize: none;
+    cursor: pointer;
+}
+
+textarea {
+    min-height: 100px;
+}
+
+input:focus,
+textarea:focus {
+    background-color: #e3dddd;
+    border-color: #fff;
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+}
+
+.row .field {
+    flex-grow: 1;
+}
+
+.radio-group {
+    display: flex;
+    gap: 10px;
+}
+
+#consent {
+    accent-color: green;
+}
+
+.radio-box {
+  flex: 1;
+  border: 1px solid #bfcfc9;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+#submit:hover {
+    background-color: black;
+}
+
+.radio-box input {
+  accent-color: #0b7d64;
+}
+
+.radio-box:hover {
+  border-color: #0b7d64;
+}
+
+.radio-box:has(input:checked) {
+  background: #e7f5ef;
+  border-color: #0b7d64;
+}
+
+/* Optional: bold text when selected */
+/*
+.radio-box:has(input:checked) span {
+  font-weight: 600;
+}
+*/
+
+/* Checkbox */
+/*
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    margin: 18px 0;
+}
+*/
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #0b7d64;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #096c57;
+}
+
+/* =========================
+   MOBILE (≤ 480px)
+========================= */
+@media (max-width: 480px) {
+
+  body {
+    background: #e9f6ef;
+  }
+
+  .page {
+    padding: 24px 16px;
+    align-items: flex-start;
+  }
+
+  .contact-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .field {
+    margin-bottom: 20px;
+  }
+
+  label {
+    font-size: 13px;
+  }
+
+  input,
+  textarea {
+    font-size: 14px;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  textarea {
+    min-height: 140px;
+  }
+
+  /* Stack radio buttons */
+  .radio-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .radio-box {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .checkbox {
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  button {
+    height: 52px;
+    font-size: 16px;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+}

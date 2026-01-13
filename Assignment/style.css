@@ -1,11 +1,11 @@
 @font-face {
     font-family: "Karla";
-    src: url("https://fonts.google.com/specimen/Karla");
+    src: url("../assets/fonts/Karla-VariableFont_wght.ttf");
 }
 
 * {
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Karla", Arial, Helvetica, sans-serif;
 }
 
 .success-toast {
@@ -43,7 +43,7 @@
 .toast-icon {
   width: 24px;
   height: 24px;
-  background-image: url("assets/images/icon-success-check.svg");
+  background-image: url("../assets/images/icon-success-check.svg");
   background-repeat: no-repeat;
   background-size: contain;
   flex-shrink: 0;
@@ -114,9 +114,9 @@ textarea {
 
 input:focus,
 textarea:focus {
-    background-color: #e3dddd;
-    border-color: #fff;
-}
+    /* background-color: #e3dddd;  */
+    border-color: #0b7d64;; 
+} 
 
 .row {
     display: flex;
@@ -128,8 +128,9 @@ textarea:focus {
 }
 
 .radio-group {
-    display: flex;
-    gap: 10px;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
 }
 
 #consent {
@@ -155,6 +156,7 @@ textarea:focus {
 
 .radio-box input {
   accent-color: #0b7d64;
+  margin: 0px;
 }
 
 .radio-box:hover {
@@ -174,15 +176,26 @@ textarea:focus {
 */
 
 /* Checkbox */
-/*
-.checkbox {
+
+/* .checkbox {
     display: flex;
     align-items: center;
+    flex-direction: row;
     gap: 10px;
     font-size: 13px;
     margin: 18px 0;
+} */
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0px;
 }
-*/
+
+.error-text {
+  margin-top: 8px;
+}
 
 /* Button */
 button {

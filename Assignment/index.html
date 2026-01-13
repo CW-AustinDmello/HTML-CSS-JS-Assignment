@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Contact Us</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/Assignment/style.css">
 </head>
 <body>
 <div
@@ -25,20 +25,18 @@
 </div>
 <div class="page">
   <div class="contact-card">
-    <h2>Contact Us</h2>
-
+    <h2 onclick="changeText()">Contact Us</h2>
     <form id="contactForm" novalidate>
-
       <div class="row">
         <div class="field">
-          <label>First Name <span>*</span></label>
+          <label for="fname">First Name <span>*</span></label>
           <input type="text" id="fname" aria-required="true"
     aria-describedby="fname-error">
           <p class="error-text" id="fname-error"></p>
         </div>
 
         <div class="field">
-          <label>Last Name <span>*</span></label>
+          <label for="lname">Last Name <span>*</span></label>
           <input type="text" id="lname" aria-required="true"
     aria-describedby="lname-error">
           <p class="error-text" id="lname-error"></p>
@@ -46,7 +44,7 @@
       </div>
 
       <div class="field">
-        <label>Email Address <span>*</span></label>
+        <label for="email">Email Address <span>*</span></label>
         <input type="email" id="email" aria-required="true"
   aria-describedby="email-error">
         <p id="email-error" class="error-text"></p>
@@ -76,14 +74,14 @@
         </div>
 
           <div class="field">
-            <label>Message <span>*</span></label>
+            <label for="message">Message <span>*</span></label>
             <textarea id="message"></textarea>
             <p class="error-text"></p>
           </div>
 
           <!-- Consent -->
           <div class="checkbox">
-            <label class="checkbox-label">
+            <label class="checkbox-label" for="consent">
               <input type="checkbox" id="consent">
               <span class="checkbox-icon"></span>
               <span class="checkbox-text">
@@ -95,7 +93,7 @@
 
           <!-- Submit -->
           <button type="submit" id="submit">Submit</button>
-          <script src="script.js"></script>
+          <script src="/Assignment/script.js"></script>
         </form>
     </div>
 </div>

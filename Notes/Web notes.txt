@@ -1,0 +1,53 @@
+DOM construction is incremental
+CSSOM construction is not incremental
+
+Rendering flow:
+DOM -> CSSOM -> Render Tree -> Layout -> Paint -> Compositing -> Hydration
+
+Compositing means individual painted layers are combined in correct order (like z-index), uses GPU
+Hydration leads to page being visible but not functional for a period of time
+
+Browser has JavaScript Runtime Environment
+
+JS is interpreted + compiled
+
+.then() is microtask, .then() always returns a new Promise
+
+Promise.all([]) returns array after the longest time that a promise from the array takes
+if it fails, throws same error (not array) which is returned by error returning promise as soon as it happens
+
+Promise.allSettled([]) returns all the results (error or value) in an array
+
+Promise.race([]) the first one that is settled is returned and that value or error (not array) is returned
+
+Promise.any([]) it always waits for first successful (fulfilled) promise
+if all failed, the returned result will be an aggregate error
+error array will be returned
+
+higher order functions means functions accepting functions
+first class function is ability of function to be assigned to a variable
+
+DOM => tree structure of HTML (structure + content)
+each tag is a node inside it
+DOM + CSSOM => Render DOM / Render Tree (computed styles)
+Paint => browser drawing pixels
+
+Render tree cost: layout calculation, repaint (color change) and reflow (height or width change)
+
+Elements tab has live representation of DOM it is not a raw HTML
+
+prefetch => <link rel="prefetch" href="next-page.js">
+(low priority)
+preload => <link rel="preload" href="font.woff2" as="font">
+(high priority)
+
+React reconciliation => comparing old VDOM vs new VDOM
+
+parsing and interpreting of html and css is handled by the rendering engine
+
+| Method                 | Returns        | Live?  | Selector type | Best use        |
+| ---------------------- | -------------- | ------ | ------------- | --------------- |
+| getElementById         | Element        | ❌     | ID only       | Fastest, single |
+| getElementsByClassName | HTMLCollection | ✅     | Class only    | Live DOM        |
+| querySelector          | Element        | ❌     | CSS           | Flexible        |
+| querySelectorAll       | NodeList       | ❌     | CSS           | Multiple, safe  |

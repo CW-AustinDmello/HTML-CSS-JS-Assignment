@@ -38,7 +38,9 @@ form.addEventListener("submit", function (e) {
   const consent = document.getElementById("consent");
 
   if (!fname.value.trim()) error(fname, "This field is required");
+  else if (!/^[a-zA-Z]+$/.test(fname.value)) error(fname, "Please enter a valid first name");
   if (!lname.value.trim()) error(lname, "This field is required");
+  else if (!/^[a-zA-Z]+$/.test(lname.value)) error(lname, "Please enter a valid last name");
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
     error(email, "Please enter a valid email address");
@@ -46,12 +48,7 @@ form.addEventListener("submit", function (e) {
 
   if (![...radios].some(r => r.checked)) {
     const element = document.querySelector(".radio-group")
-      .closest(".field")
-      .querySelector(".error-text")
-    element.textContent =
-      "Please select a query type";
-    element.style.color = "red"
-    valid = false;
+    error(element, "Please select a query type");
   }
 
   if (!message.value.trim()) error(message, "This field is required");

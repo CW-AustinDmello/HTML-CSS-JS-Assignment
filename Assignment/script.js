@@ -23,9 +23,10 @@ form.addEventListener("submit", function (e) {
 
   function error(input, message) {
     const field = input.closest(".field") || input.closest(".checkbox");
-    field.querySelector(".error-text").textContent = message;
+    const element = field.querySelector(".error-text")
+    element.textContent = message;
     input.style.borderColor = "#d64545";
-    field.querySelector(".error-text").style.color = "red"
+    element.style.color = "red"
     valid = false;
   }
 

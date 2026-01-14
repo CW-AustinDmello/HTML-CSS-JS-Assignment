@@ -43,6 +43,8 @@ preload => <link rel="preload" href="font.woff2" as="font">
 
 React reconciliation => comparing old VDOM vs new VDOM
 
+let and const are block scoped and var is function/global scoped
+
 parsing and interpreting of html and css is handled by the rendering engine
 
 | Method                 | Returns        | Live?  | Selector type | Best use        |
@@ -51,3 +53,5 @@ parsing and interpreting of html and css is handled by the rendering engine
 | getElementsByClassName | HTMLCollection | ✅     | Class only    | Live DOM        |
 | querySelector          | Element        | ❌     | CSS           | Flexible        |
 | querySelectorAll       | NodeList       | ❌     | CSS           | Multiple, safe  |
+
+CORS => additional HTTP headers to tell browser whether another web app can share resource or not (different origin)

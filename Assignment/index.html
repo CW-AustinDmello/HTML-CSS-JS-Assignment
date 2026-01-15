@@ -19,8 +19,8 @@
   </div>
   <div class="page">
     <div class="contact-card">
-      <h2 onclick="changeText()">Contact Us</h2>
-      <form id="contactForm" novalidate>
+      <h2>Contact Us</h2>
+      <form id="contact-form" novalidate>
         <div class="row">
           <div class="field">
             <label for="fname">First Name <span>*</span></label>
@@ -58,7 +58,7 @@
             <div class="field">
               <label for="message">Message <span>*</span></label>
               <textarea id="message"></textarea>
-              <p class="error-text"></p>
+              <p class="error-text" id="message-error"></p>
             </div>
             <div class="checkbox">
               <label class="checkbox-label" for="consent">

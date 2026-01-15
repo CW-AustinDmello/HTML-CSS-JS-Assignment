@@ -45,13 +45,20 @@ form.addEventListener("submit", e => {
   e.preventDefault();
   clearErrors(fields);
 
-  const isValid =
-    validateName(fields.fname, "First name") &
-    validateName(fields.lname, "Last name") &
-    validateEmail(fields.email) &
-    validateRadios(fields.query) &
-    validateMessage(fields.message) &
-    validateConsent(fields.consent);
+  const validations = [
+  () => validateName(fields.fname, "First name"),
+  () => validateName(fields.lname, "Last name"),
+  () => validateEmail(fields.email),
+  () => validateRadios(fields.query),
+  () => validateMessage(fields.message),
+  () => validateConsent(fields.consent),
+];
+
+  let isValid = true;
+
+  validations.forEach(validate => {
+    isValid = validate() && isValid;
+  });
 
   if (isValid) {
     showSuccessToast();

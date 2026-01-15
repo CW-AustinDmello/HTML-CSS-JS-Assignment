@@ -55,3 +55,9 @@ parsing and interpreting of html and css is handled by the rendering engine
 | querySelectorAll       | NodeList       | ❌     | CSS           | Multiple, safe  |
 
 CORS => additional HTTP headers to tell browser whether another web app can share resource or not (different origin)
+
+SSE (Server Side Events) -> server pushing real time updates to client over single HTTP connection
+
+Webhooks -> server to server
+
+Websockets -> mostly server to client

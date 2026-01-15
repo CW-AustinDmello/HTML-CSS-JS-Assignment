@@ -168,24 +168,6 @@ textarea:focus {
   border-color: #0b7d64;
 }
 
-/* Optional: bold text when selected */
-/*
-.radio-box:has(input:checked) span {
-  font-weight: 600;
-}
-*/
-
-/* Checkbox */
-
-/* .checkbox {
-    display: flex;
-    align-items: center;
-    flex-direction: row;
-    gap: 10px;
-    font-size: 13px;
-    margin: 18px 0;
-} */
-
 .checkbox-label {
   display: flex;
   align-items: center;
@@ -197,7 +179,6 @@ textarea:focus {
   margin-top: 8px;
 }
 
-/* Button */
 button {
     width: 100%;
     padding: 12px;

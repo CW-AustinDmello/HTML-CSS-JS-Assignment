@@ -1,4 +1,12 @@
+import { emailRegex, wordRegex } from '/Assignment/utils.js'
+
 const form = document.getElementById("contactForm");
+const fname = document.getElementById("fname");
+const lname = document.getElementById("lname");
+const email = document.getElementById("email");
+const message = document.getElementById("message");
+const radios = document.querySelectorAll('input[name="query"]');
+const consent = document.getElementById("consent");
 
 function showSuccessToast() {
   const toast = document.getElementById("success-toast");
@@ -22,7 +30,7 @@ form.addEventListener("submit", function (e) {
   });
 
   function error(input, message) {
-    const field = input.closest(".field") || input.closest(".checkbox");
+    const field = input.closest(".field")
     const element = field.querySelector(".error-text")
     element.textContent = message;
     input.style.borderColor = "#d64545";
@@ -30,19 +38,20 @@ form.addEventListener("submit", function (e) {
     valid = false;
   }
 
-  const fname = document.getElementById("fname");
-  const lname = document.getElementById("lname");
-  const email = document.getElementById("email");
-  const message = document.getElementById("message");
-  const radios = document.querySelectorAll('input[name="query"]');
-  const consent = document.getElementById("consent");
+  if (!fname.value.trim()){
+    error(fname, "This field is required");
+  }
+  else if (!wordRegex.test(fname.value)){
+    error(fname, "Please enter a valid first name");
+  }
+  if (!lname.value.trim()){
+    error(lname, "This field is required");
+  }
+  else if (!wordRegex.test(lname.value)){
+    error(lname, "Please enter a valid last name");
+  }
 
-  if (!fname.value.trim()) error(fname, "This field is required");
-  else if (!/^[a-zA-Z]+$/.test(fname.value)) error(fname, "Please enter a valid first name");
-  if (!lname.value.trim()) error(lname, "This field is required");
-  else if (!/^[a-zA-Z]+$/.test(lname.value)) error(lname, "Please enter a valid last name");
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+  if (!emailRegex.test(email.value)) {
     error(email, "Please enter a valid email address");
   }
 
